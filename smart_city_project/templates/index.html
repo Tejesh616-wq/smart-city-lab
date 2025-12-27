@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart City Issue Reporting</title>
+
+    <!-- CSS -->
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 8px rgba(102,126,234,0.3);
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #764ba2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #2ecc71;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Report Infrastructure Issue</h2>
+
+        <form id="issueForm" method="POST">
+            <input type="text" name="city" placeholder="City" required>
+            <input type="text" name="area" placeholder="Area" required>
+            <input type="text" name="street" placeholder="Street" required>
+            <select name="issue" required>
+                <option value="">Select Issue</option>
+                <option>Broken Streetlight</option>
+                <option>Pothole</option>
+                <option>Garbage Overflow</option>
+                <option>Water Leakage</option>
+            </select>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <button type="submit">Submit Issue</button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            ✅ Your issue has been submitted successfully!
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        const form = document.getElementById('issueForm');
+        const successMessage = document.getElementById('successMessage');
+
+        // Show success message when form is submitted (before backend)
+        form.addEventListener('submit', function(e) {
+            // Optional: prevent actual submission for demo
+            // e.preventDefault();
+
+            successMessage.style.display = 'block';
+
+            // Hide after 3 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

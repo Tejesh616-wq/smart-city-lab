@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Admin Dashboard - Reported Issues</h2>
+
+<table>
+    <tr>
+        <th>Reference ID</th>
+        <th>City</th>
+        <th>Area</th>
+        <th>Street</th>
+        <th>Issue</th>
+        <th>Status</th>
+    </tr>
+
+    {% for issue in issues %}
+    <tr>
+        <td>{{ issue[0] }}</td>
+        <td>{{ issue[1] }}</td>
+        <td>{{ issue[2] }}</td>
+        <td>{{ issue[3] }}</td>
+        <td>{{ issue[4] }}</td>
+        <td>{{ issue[5] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
